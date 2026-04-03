@@ -1,0 +1,20 @@
+[
+    {
+        "consumerId": "tushar",
+        "consumerKey": "supe",
+        "secret": "99cb896f-1225-4176-aa6c-79a3d7e67320",
+        "enc": {
+            "key": "a0e000e12cc886908a4c14491688153fe869c33934c14fafaa877c8694b3e69c",
+            "iv": "2db35647c547a859407d239748548a87"
+        }
+    },
+    {
+        "consumerId": "raj",
+        "consumerKey": "12q3w4errt4",
+        "secret": "82ee7c1c-181f-49a5-8714-63df7214255b",
+        "enc": {
+            "key": "9e06da0cceab91a55943867ca5c423abb904f3304e8921aa9e99f9ca061a2681",
+            "iv": "60b2bcd7af397badda313cdca34ac31a"
+        }
+    }
+]

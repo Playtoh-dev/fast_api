@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Issue Dashboard</title>
+    <style>
+      body { font-family: Arial, sans-serif; margin: 24px; background: #f6f8fa; }
+      .card { background: #fff; border: 1px solid #ddd; border-radius: 8px; padding: 16px; margin-bottom: 16px; }
+      .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+      input, select, textarea, button { width: 100%; padding: 8px; margin-top: 6px; margin-bottom: 10px; }
+      button { cursor: pointer; }
+      pre { background: #111; color: #eaeaea; padding: 12px; border-radius: 6px; overflow-x: auto; }
+      table { width: 100%; border-collapse: collapse; }
+      th, td { border: 1px solid #ddd; padding: 8px; text-align: left; }
+      th { background: #efefef; }
+      h1, h2 { margin-top: 0; }
+    </style>
+  </head>
+  <body>
+    <h1>FastAPI + Flask UI</h1>
+    {% if request.args.get("msg") %}
+      <div class="card"><strong>{{ request.args.get("msg") }}</strong></div>
+    {% endif %}
+
+    <div class="grid">
+      <div class="card">
+        <h2>Create Issue</h2>
+        <form method="post" action="/issues/create">
+          <label>Title</label>
+          <input name="title" required />
+          <label>Description</label>
+          <textarea name="description"></textarea>
+          <label>Status</label>
+          <select name="status">
+            <option value="open">open</option>
+            <option value="in_progress">in_progress</option>
+            <option value="closed">closed</option>
+          </select>
+          <label>Priority</label>
+          <select name="priority">
+            <option value="low">low</option>
+            <option value="medium" selected>medium</option>
+            <option value="high">high</option>
+          </select>
+          <button type="submit">Create</button>
+        </form>
+      </div>
+
+      <div class="card">
+        <h2>Get / Delete Issue by ID</h2>
+        <form method="post" action="/issues/get">
+          <label>Issue ID</label>
+          <input name="issue_id" required />
+          <button type="submit">Fetch Issue</button>
+        </form>
+        <form method="post" action="/issues/delete">
+          <label>Issue ID</label>
+          <input name="delete_issue_id" required />
+          <button type="submit">Delete Issue</button>
+        </form>
+      </div>
+    </div>
+
+    <div class="grid">
+      <div class="card">
+        <h2>Auth Register</h2>
+        <form method="post" action="/auth/register">
+          <label>consumerid</label>
+          <input name="consumerid" required />
+          <label>consumerkey</label>
+          <input name="consumerkey" required />
+          <button type="submit">Register</button>
+        </form>
+        {% if auth_register_resp %}
+          <pre>{{ auth_register_resp | tojson(indent=2) }}</pre>
+        {% endif %}
+      </div>
+
+      <div class="card">
+        <h2>Auth Token</h2>
+        <form method="post" action="/auth/token">
+          <label>Bearer token</label>
+          <input name="bearer_token" required />
+          <label>consumerId header</label>
+          <input name="consumer_id_header" required />
+          <label>scopes header (comma separated optional)</label>
+          <input name="scopes" />
+          <button type="submit">Get Access Token</button>
+        </form>
+        {% if auth_token_resp %}
+          <pre>{{ auth_token_resp | tojson(indent=2) }}</pre>
+        {% endif %}
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Issues List</h2>
+      {% if issues_resp %}
+        <pre>{{ issues_resp | tojson(indent=2) }}</pre>
+      {% endif %}
+      <table>
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Title</th>
+            <th>Description</th>
+            <th>Status</th>
+            <th>Priority</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for issue in issues %}
+          <tr>
+            <td>{{ issue.get("id", "") }}</td>
+            <td>{{ issue.get("title", "") }}</td>
+            <td>{{ issue.get("description", "") }}</td>
+            <td>{{ issue.get("status", "") }}</td>
+            <td>{{ issue.get("priority", "") }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+
+    {% if selected_issue %}
+      <div class="card">
+        <h2>Selected Issue Response</h2>
+        <pre>{{ selected_issue | tojson(indent=2) }}</pre>
+      </div>
+    {% endif %}
+  </body>
+</html>
