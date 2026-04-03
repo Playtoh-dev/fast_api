@@ -5,6 +5,4 @@ __pycache__
 *.pyc
 .DS_Store
 .cursor
-docker-compose.yml
-README.Docker.md
 .env
